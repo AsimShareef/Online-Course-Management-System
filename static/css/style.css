@@ -1,0 +1,179 @@
+/* * MaiSQL MOOC Platform - Custom Styles 
+ * Theme: Professional/Coursera-inspired
+ * Colors: Primary Blue (#0056D2), Yellow (#F2D048 for accents), Light Gray (#F5F7F8)
+ */
+
+:root {
+    --coursera-blue: #0056D2;
+    --coursera-blue-hover: #00419e;
+    --bg-light: #F5F7F8;
+    --text-dark: #1F1F1F;
+    --text-muted: #636363;
+    --sidebar-width: 250px;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --card-hover-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+body {
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* --- Navbar Styling --- */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    padding: 0.8rem 1rem;
+    z-index: 1030;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: var(--coursera-blue) !important;
+    font-size: 1.5rem;
+}
+
+/* --- Sidebar (Dashboard Layout) --- */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+#sidebar {
+    min-width: var(--sidebar-width);
+    max-width: var(--sidebar-width);
+    background: #fff;
+    color: var(--text-dark);
+    transition: all 0.3s;
+    border-right: 1px solid #e0e0e0;
+    min-height: calc(100vh - 70px); /* Adjust based on navbar height */
+}
+
+#sidebar.active {
+    margin-left: calc(-1 * var(--sidebar-width));
+}
+
+#sidebar .sidebar-header {
+    padding: 20px;
+    background: #fff;
+}
+
+#sidebar ul.components {
+    padding: 20px 0;
+}
+
+#sidebar ul li a {
+    padding: 15px 25px;
+    font-size: 1rem;
+    display: block;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    border-left: 4px solid transparent;
+}
+
+#sidebar ul li a:hover {
+    background-color: #f8f9fa;
+    color: var(--coursera-blue);
+}
+
+#sidebar ul li.active > a,
+a[aria-expanded="true"] {
+    background-color: #f1f7ff;
+    color: var(--coursera-blue);
+    border-left: 4px solid var(--coursera-blue);
+    font-weight: 600;
+}
+
+#content {
+    width: 100%;
+    padding: 2rem;
+    min-height: 100vh;
+    transition: all 0.3s;
+}
+
+/* --- Buttons & Inputs --- */
+.btn-primary {
+    background-color: var(--coursera-blue);
+    border-color: var(--coursera-blue);
+    border-radius: 4px; /* Slightly squared like Coursera */
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--coursera-blue-hover);
+    border-color: var(--coursera-blue-hover);
+}
+
+.form-control:focus {
+    border-color: var(--coursera-blue);
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 210, 0.25);
+}
+
+/* --- Card Components (Courses) --- */
+.card {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: #fff;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.card-img-top {
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+.card-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-dark);
+}
+
+.card-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* --- Utility Classes --- */
+.text-blue { color: var(--coursera-blue); }
+.bg-blue { background-color: var(--coursera-blue); }
+
+/* Status Badges */
+.badge-level {
+    background-color: #e4e4e4;
+    color: #1f1f1f;
+    font-weight: 600;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+/* Mobile Responsive Sidebar */
+@media (max-width: 768px) {
+    #sidebar {
+        margin-left: calc(-1 * var(--sidebar-width));
+    }
+    #sidebar.active {
+        margin-left: 0;
+    }
+    #sidebarCollapse span {
+        display: none;
+    }
+}

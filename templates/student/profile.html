@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-primary text-white p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="display-4 me-3"><i class="bi bi-person-circle"></i></div>
+                        <div>
+                            <h2 class="mb-0">{{ student.name }}</h2>
+                            <p class="mb-0 opacity-75">Student ID: {{ student.student_id }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="mb-4 text-primary">Personal Details</h5>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-muted">Email</div>
+                        <div class="col-md-8">{{ student.email }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-muted">Date of Birth</div>
+                        <div class="col-md-8">{{ student.dob }} (Age: {{ student.age }})</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-muted">Origin</div>
+                        <div class="col-md-8">{{ student.origin }}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-muted">Skill Level</div>
+                        <div class="col-md-8"><span class="badge bg-info text-dark">{{ student.skill_level }}</span></div>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3 text-primary">Contact Information</h5>
+                    <div class="row">
+                        <div class="col-md-4 fw-bold text-muted">Phone Numbers</div>
+                        <div class="col-md-8">
+                            <ul class="list-unstyled">
+                                {% for phone in student.phones %}
+                                <li class="mb-1"><i class="bi bi-telephone me-2"></i> {{ phone }}</li>
+                                {% endfor %}
+                            </ul>
+                            <button class="btn btn-sm btn-link p-0 text-decoration-none">+ Add another number</button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="card-footer bg-light text-end p-3">
+                    <button class="btn btn-primary">Edit Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

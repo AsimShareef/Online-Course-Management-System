@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4">Create Account</h3>
+                
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('signup') }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">I am signing up as</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="role" id="role_student" value="student" checked>
+                                <label class="form-check-label" for="role_student">Student</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="role" id="role_instructor" value="instructor">
+                                <label class="form-check-label" for="role_instructor">Instructor</label>
+                            </div>
+                        </div>
+                        <small class="text-muted">You will be assigned an ID (e.g. STU_0001 or INS_0001)</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required 
+                               value="{{ request.form.get('name', '') }}" placeholder="John Doe">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required 
+                               value="{{ request.form.get('email', '') }}" placeholder="john@example.com">
+                    </div>
+                    <div class="mb-3" id="skill_level_row">
+                        <label for="skill_level" class="form-label">Skill Level</label>
+                        <select class="form-select" id="skill_level" name="skill_level">
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 d-none" id="specialization_row">
+                        <label for="specialization" class="form-label">Specialization (optional)</label>
+                        <input type="text" class="form-control" id="specialization" name="specialization" 
+                               value="{{ request.form.get('specialization', '') }}" placeholder="e.g. Database Systems">
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required 
+                               minlength="6" placeholder="At least 6 characters">
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" required 
+                               minlength="6" placeholder="Re-enter password">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Sign Up</button>
+                    </div>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <small class="text-muted">Already have an account? 
+                        <a href="{{ url_for('login') }}">Log in</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% block scripts %}
+<script>
+function toggleRoleFields() {
+    var isStudent = document.getElementById('role_student').checked;
+    document.getElementById('skill_level_row').classList.toggle('d-none', !isStudent);
+    document.getElementById('specialization_row').classList.toggle('d-none', isStudent);
+}
+document.querySelectorAll('input[name="role"]').forEach(function(r) { r.addEventListener('change', toggleRoleFields); });
+toggleRoleFields();
+</script>
+{% endblock %}
+{% endblock %}

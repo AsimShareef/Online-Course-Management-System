@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0">
+                <div class="card-header bg-dark text-white p-4">
+                    <div class="d-flex align-items-center">
+                        <div class="display-4 me-3"><i class="bi bi-person-badge"></i></div>
+                        <div>
+                            <h2 class="mb-0">{{ instructor.name }}</h2>
+                            <p class="mb-0 opacity-75">{{ instructor.specialization or 'Not specified' }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="mb-4 text-primary">Instructor Details</h5>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-muted">Instructor ID</div>
+                        <div class="col-md-8">{{ instructor.instructor_id }}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4 fw-bold text-muted">Email</div>
+                        <div class="col-md-8">{{ instructor.email }}</div>
+                    </div>
+                    
+                    <hr>
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('instructor_dashboard') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

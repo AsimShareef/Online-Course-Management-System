@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-5 bg-white rounded-3 shadow-sm border">
+    <h1 class="display-5 fw-bold">Welcome back, {{ session.get('user_id') }}</h1>
+    <p class="fs-5 text-muted">Pick up where you left off or start something new today.</p>
+</div>
+
+<div class="mb-5">
+    <h4 class="fw-bold mb-3">Most Popular Certificates</h4>
+    <div class="scrolling-wrapper">
+        {% for course in popular %}
+        <div class="card scrolling-card shadow-sm h-100 border-0">
+            <img src="{{ course.image }}" class="card-img-top" alt="course" style="height: 140px; object-fit: contain; padding: 20px; background: #f8f9fa;">
+            
+            <div class="card-body">
+                <div class="d-flex mb-2">
+                    <img src="{{ course.logo }}" width="20" height="20" class="me-2 rounded">
+                    <small class="text-muted fw-bold">{{ course.org }}</small>
+                </div>
+                <h6 class="card-title fw-bold text-truncate">{{ course.title }}</h6>
+                <p class="card-text small text-muted">{{ course.type }}</p>
+                <div class="d-flex align-items-center mb-3">
+                </div>
+                
+                <a href="{{ url_for('student_course_view', course_id=course.id) }}" class="btn btn-primary btn-sm w-100">
+                    View Course
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="mb-5">
+    <h4 class="fw-bold mb-3">Recommended for You</h4>
+    <div class="scrolling-wrapper">
+        {% for course in recommended %}
+        <div class="card scrolling-card shadow-sm h-100 border-0">
+            <img src="{{ course.image }}" class="card-img-top" alt="course" style="height: 140px; object-fit: contain; padding: 20px; background: #f8f9fa;">
+            <div class="card-body">
+                <small class="text-success fw-bold text-uppercase" style="font-size: 0.7rem;">New</small>
+                <h6 class="card-title fw-bold mt-1 text-truncate">{{ course.title }}</h6>
+                <small class="text-muted">By {{ course.org }}</small>
+                
+                <a href="{{ url_for('student_course_view', course_id=course.id) }}" class="btn btn-outline-dark btn-sm w-100 mt-3">
+                    Check it out
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<br><br>
+{% endblock %}

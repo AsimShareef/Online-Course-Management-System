@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="p-4 mb-4 bg-white rounded shadow-sm border-start border-5 border-primary">
+        <span class="badge bg-secondary mb-2">{{ course.topic }}</span>
+        <h1 class="fw-bold">{{ course.title }}</h1>
+        <p class="lead text-muted">{{ course.desc }}</p>
+        <div class="d-flex align-items-center">
+            <img src="https://upload.wikimedia.org/wikipedia/en/1/1c/IIT_Kharagpur_Logo.svg" width="30" class="me-2">
+            <strong>{{ course.university }}</strong>
+            <span class="mx-3 text-muted">|</span>
+            <span><i class="bi bi-clock"></i> {{ course.duration }}</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <h4 class="mb-3">Course Content</h4>
+            
+            <div class="accordion" id="accordionModules">
+                {% for module in course.modules %}
+                <div class="accordion-item mb-3 shadow-sm border-0">
+                    <h2 class="accordion-header" id="heading{{ module.seq_no }}">
+                        <button class="accordion-button {{ 'collapsed' if module.seq_no > 1 }}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ module.seq_no }}">
+                            <strong>Module {{ module.seq_no }}: {{ module.title }}</strong>
+                        </button>
+                    </h2>
+                    <div id="collapse{{ module.seq_no }}" class="accordion-collapse collapse {{ 'show' if module.seq_no == 1 }}" data-bs-parent="#accordionModules">
+                        <div class="accordion-body bg-light">
+                            <h6 class="text-primary"><i class="bi bi-play-circle-fill"></i> Video Lectures</h6>
+                            <ul class="list-group mb-3">
+                                {% for video in module.videos %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ video.title }}
+                                    <a href="{{ video.url }}" class="btn btn-sm btn-outline-primary">Watch</a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+
+                            <h6 class="text-success"><i class="bi bi-file-earmark-pdf-fill"></i> Reading Material</h6>
+                            <ul class="list-group">
+                                {% for note in module.notes %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    {{ note.title }}
+                                    <a href="{{ note.url }}" class="btn btn-sm btn-outline-success">Download</a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Instructor</div>
+                <div class="card-body text-center">
+                    <img src="{{ course.instructor.image }}" class="rounded-circle mb-3" width="80">
+                    <h5>{{ course.instructor.name }}</h5>
+                    <p class="text-muted small mb-1">{{ course.instructor.specialization }}</p>
+                    <a href="mailto:{{ course.instructor.email }}" class="btn btn-sm btn-outline-dark"><i class="bi bi-envelope"></i> Contact</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">Reference Textbook</div>
+                <div class="card-body">
+                    <div class="d-flex">
+                        <div class="me-3 display-4 text-muted"><i class="bi bi-book"></i></div>
+                        <div>
+                            <h6 class="mb-1">{{ course.textbook.title }}</h6>
+                            <small class="text-muted">by {{ course.textbook.authors }}</small>
+                            <a href="#" class="d-block mt-2 small text-primary">View in Library</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h1 class="display-4 text-blue mb-3">Welcome to MaiSQL MOOC</h1>
+    <p class="lead text-muted">A comprehensive platform for online education management.</p>
+    <hr class="my-4">
+    <p>Please log in to access your dashboard or create a new account.</p>
+    <div class="d-flex gap-2 justify-content-center flex-wrap">
+        <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}" role="button">Login</a>
+        <a class="btn btn-outline-primary btn-lg" href="{{ url_for('signup') }}" role="button">Sign Up</a>
+    </div>
+</div>
+{% endblock %}
